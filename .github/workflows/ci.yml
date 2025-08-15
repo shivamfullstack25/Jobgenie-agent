@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+    paths:
+      - 'backend/**'
+  pull_request:
+    paths:
+      - 'backend/**'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - name: Set up Python
+        uses: actions/setup-python@v2
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: |
+          cd backend
+          pip install --upgrade pip
+          pip install .
+          pip install ruff mypy pytest pydantic-settings
+      - name: Lint
+        run: |
+          cd backend
+          ruff check .
+      - name: Typecheck
+        run: |
+          cd backend
+          mypy app
+      - name: Tests
+        run: |
+          cd backend
+          pytest -q 

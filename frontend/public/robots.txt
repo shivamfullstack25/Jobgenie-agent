@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# JobGenie - AI-Powered Job Search Platform
+# Sitemap: https://your-domain.com/sitemap.xml 

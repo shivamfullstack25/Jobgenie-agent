@@ -1,0 +1,276 @@
+# JobGenie Project .gitignore
+# Comprehensive ignore patterns for full-stack application
+
+# ===================================================================
+# ENVIRONMENT AND SECRETS
+# ===================================================================
+.env
+.env.local
+.env.development
+.env.test
+.env.production
+.env.docker
+*.key
+*.pem
+*.crt
+secrets/
+config/firebase-credentials.json
+
+# ===================================================================
+# PYTHON (Backend)
+# ===================================================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv/
+.ENV/
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# Type checking
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Linting
+.ruff_cache/
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+jobgenie.db
+
+# Logs
+*.log
+logs/
+log/
+
+# ===================================================================
+# NODE.JS (Frontend)
+# ===================================================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory
+coverage/
+*.lcov
+.nyc_output
+
+# Build outputs
+dist/
+build/
+.next
+.nuxt
+
+# Dependency directories
+jspm_packages/
+
+# TypeScript cache
+*.tsbuildinfo
+
+# Optional npm cache directory
+.npm
+
+# Optional eslint cache
+.eslintcache
+
+# Parcel-bundler cache
+.cache
+.parcel-cache
+
+# Yarn Integrity file
+.yarn-integrity
+
+# ===================================================================
+# AI/ML SPECIFIC
+# ===================================================================
+# Large model files
+*.pth
+*.bin
+*.safetensors
+models/pytorch_model.bin
+models/model.safetensors
+models/tf_model.h5
+
+# Embeddings and vectors
+embeddings/
+vectors/
+*.vec
+*.embedding
+
+# Training data and artifacts
+training_data/
+checkpoints/
+runs/
+wandb/
+
+# Playwright browsers
+.playwright/
+playwright-browsers/
+
+# LangChain specific
+.langchain/
+
+# Chroma vector database
+chroma_db/
+
+# FAISS indexes
+*.index
+
+# ===================================================================
+# DOCKER
+# ===================================================================
+# Uncomment if you want to ignore Docker files
+# Dockerfile*
+# docker-compose*.yml
+# .dockerignore
+
+# ===================================================================
+# IDE AND EDITORS
+# ===================================================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===================================================================
+# TEMPORARY FILES
+# ===================================================================
+*.tmp
+*.temp
+temp/
+tmp/
+storage/
+uploads/
+
+# ===================================================================
+# BACKUP FILES
+# ===================================================================
+*.bak
+*.backup
+
+# ===================================================================
+# ARCHIVE FILES
+# ===================================================================
+*.tar.gz
+*.zip
+*.rar
+
+# ===================================================================
+# PROJECT SPECIFIC
+# ===================================================================
+# Exclude large CSV/Excel files that might be in project
+*.csv
+*.xlsx
+*.xls
+jobgenie_master_plan.xlsx
+jobgenie_master_plan.csv
+
+# Local configuration overrides
+local_settings.py
+settings_local.py
+config.local.js
+local_settings.js
+
+# Development databases
+dev.db
+test.db
+
+# Cache directories
+.cache/
+cache/
+
+# Generated documentation
+docs/_build/
+
+# Test artifacts
+test-results/
+playwright-report/
+screenshots/
+
+# ===================================================================
+# MONITORING AND OBSERVABILITY
+# ===================================================================
+# Prometheus data
+prometheus_data/
+
+# Grafana data
+grafana_data/
+
+# ===================================================================
+# DEPLOYMENT
+# ===================================================================
+# Terraform state
+*.tfstate
+*.tfstate.*
+.terraform/
+
+# Kubernetes secrets
+k8s-secrets.yaml
+
+# Helm values
+values-local.yaml
+values-dev.yaml
+
+# Docker volumes data
+postgres_data/
+redis_data/
+backend_storage/
+ai_storage/
+ai_cache/
+ai_models/ 

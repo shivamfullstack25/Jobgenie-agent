@@ -1,0 +1,83 @@
+[tool.poetry]
+name = "jobgenie-backend"
+version = "0.1.0"
+description = "AI-powered resume analysis and job matching platform"
+authors = ["Your Name <your.email@example.com>"]
+readme = "README.md"
+package-mode = false
+
+[tool.poetry.dependencies]
+python = "^3.11"
+fastapi = "^0.104.1"
+uvicorn = {extras = ["standard"], version = "^0.24.0"}
+pydantic = {extras = ["email"], version = ">=2"}
+sqlmodel = "^0.0.14"
+python-multipart = "^0.0.6"
+loguru = "*"
+python-dotenv = "*"
+pdfminer-six = "*"
+python-docx = "^1.1.0"
+httpx = "^0.25.2"
+rich = "*"
+pydantic-settings = "^2.1.0"
+alembic = "^1.12.1"
+psycopg = {extras = ["binary"], version = "*"}
+sqlalchemy-utils = "*"
+python-magic = {version = "*", optional = true}
+rapidfuzz = {version = "*", optional = true}
+email-validator = "*"
+redis = "^5.0.1"
+langchain-core = "*"
+tqdm = "*"
+crewai = "0.1.24"
+langchain = "0.0.354"
+langchain-openai = "0.0.2"
+langchain-community = "*"
+beautifulsoup4 = "*"
+fake-useragent = "*"
+playwright = "^1.40.0"
+openai = "1.6.1"
+apscheduler = "^3.10.4"
+aiohttp = "*"
+jinja2 = "*"
+sendgrid = "^6.11.0"
+firebase-admin = "^6.4.0"
+pusher = "^3.3.2"
+aiofiles = "^23.2.1"
+passlib = {extras = ["bcrypt"], version = "^1.7.4"}
+python-jose = {extras = ["cryptography"], version = "^3.3.0"}
+psutil = "^5.9.0"
+
+[tool.poetry.group.dev.dependencies]
+ruff = "*"
+mypy = "^1.7.1"
+pytest = "^7.4.3"
+pytest-asyncio = "^0.21.1"
+types-redis = "*"
+faker = "*"
+types-beautifulsoup4 = "*"
+pytest-mock = "*"
+
+[tool.poetry.scripts]
+dev = "uvicorn app.main:app --reload"
+migrate = "alembic upgrade head"
+reparse_all = "python -m app.services.parsing.reparse"
+scheduler = "python -m app.scheduler"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api" 
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+
+[tool.mypy]
+python_version = "3.11"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true 
